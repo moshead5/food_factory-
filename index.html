@@ -18,12 +18,12 @@
 <body>
   <div id="app">
     <header id="topbar">
-      <div class="brand"><span class="logo">🍳</span><span class="title">푸드 팩토리</span></div>
+      <div class="brand"><span class="logo" data-art="logo"></span><span class="title">푸드 팩토리</span></div>
       <div class="wallet">
         <div id="money" class="money">₩0</div>
         <div class="cps">초당 <b id="cps">₩0</b></div>
       </div>
-      <div class="stars" id="starsTop" title="프랜차이즈 별">⭐ <span id="starsCount">0</span></div>
+      <div class="stars" id="starsTop" title="프랜차이즈 별"><span class="ico" data-art="star"></span><span id="starsCount">0</span></div>
     </header>
 
     <section id="scene">
@@ -32,25 +32,31 @@
       <div id="buffs"></div>
       <div class="kitchen">
         <div class="counter"></div>
+        <div id="combo"></div>
         <button id="dish" aria-label="요리하기">
+          <span class="flames"></span>
           <span class="plate"></span>
-          <span id="dishIcon">🍳</span>
+          <span class="steam"><i></i><i></i><i></i></span>
+          <span id="dishIcon"></span>
         </button>
+        <div class="fever" id="feverWrap"><span class="ico" data-art="fire"></span><div class="feverBar"><i id="feverFill"></i></div><b id="feverTxt">불맛</b></div>
         <div class="tapHint" id="tapHint">탭해서 요리하기! <b id="clickVal">+₩1</b></div>
       </div>
       <div id="customers"></div>
+      <div id="quest"></div>
+      <div id="feverOverlay"></div>
       <div id="fx"></div>
       <div id="vipLayer"></div>
     </section>
 
     <section id="panel">
       <nav id="tabs">
-        <button data-tab="staff" class="active"><i>👥</i><span>직원</span></button>
-        <button data-tab="upgrades"><i>🔧</i><span>업그레이드</span><em class="badge" id="badgeUp"></em></button>
-        <button data-tab="recipes"><i>📜</i><span>메뉴</span><em class="badge" id="badgeRec"></em></button>
-        <button data-tab="franchise"><i>🏪</i><span>프랜차이즈</span><em class="badge" id="badgeFr"></em></button>
-        <button data-tab="ach"><i>🏆</i><span>업적</span></button>
-        <button data-tab="more"><i>⚙️</i><span>설정</span></button>
+        <button data-tab="staff" class="active"><i data-art="people"></i><span>직원</span></button>
+        <button data-tab="upgrades"><i data-art="wrench"></i><span>업그레이드</span><em class="badge" id="badgeUp"></em></button>
+        <button data-tab="recipes"><i data-art="scroll"></i><span>메뉴</span><em class="badge" id="badgeRec"></em></button>
+        <button data-tab="franchise"><i data-art="store"></i><span>프랜차이즈</span><em class="badge" id="badgeFr"></em></button>
+        <button data-tab="ach"><i data-art="trophy"></i><span>업적</span></button>
+        <button data-tab="more"><i data-art="gear"></i><span>설정</span></button>
       </nav>
       <div id="tabBody">
         <div class="tab active" id="tab-staff">
@@ -95,13 +101,18 @@
             </div>
             <div class="help">
               <h4>게임 방법</h4>
-              <p>🍳 가운데 요리를 탭해서 돈을 벌어요.<br>
-              👥 직원을 고용하면 자동으로 돈이 들어와요.<br>
-              🔧 업그레이드로 직원과 탭을 강화하세요.<br>
-              📜 새 메뉴를 개발하면 전체 수익이 ×1.3 늘어요.<br>
-              🤵 가끔 나타나는 VIP 손님을 탭하면 큰 보너스!<br>
-              🏪 충분히 벌었다면 프랜차이즈로 별을 받고 새로 시작해 더 빠르게 성장하세요.<br>
-              🌙 게임을 꺼도 일부 수익이 쌓여요. 진행은 자동 저장됩니다.</p>
+              <ul>
+                <li><span class="ico" data-art="recipe:0"></span>가운데 요리를 탭해서 돈을 벌어요. 빠르게 연타하면 <b>콤보</b>로 수익이 최대 2배!</li>
+                <li><span class="ico" data-art="fire"></span>탭할수록 <b>불맛 게이지</b>가 차요. 가득 차면 10초 동안 탭 ×5, 생산 ×2 피버!</li>
+                <li><span class="ico" data-art="star"></span>가끔 <b>대박 탭</b>이 터지면 10배 수익.</li>
+                <li><span class="ico" data-art="heart"></span>가게에 들어온 <b>손님을 탭</b>하면 팁을 줘요.</li>
+                <li><span class="ico" data-art="order"></span>왼쪽 위 <b>주문서</b>를 완료하면 보상, 5번째마다 황금 보물상자!</li>
+                <li><span class="ico" data-art="people"></span>직원을 고용하면 자동으로 돈이 들어와요.</li>
+                <li><span class="ico" data-art="scroll"></span>새 메뉴를 개발하면 전체 수익 ×1.3.</li>
+                <li><span class="ico" data-art="ticket"></span>반짝이는 <b>VIP 손님</b>을 놓치지 마세요.</li>
+                <li><span class="ico" data-art="store"></span>프랜차이즈로 별을 받고 새로 시작하면 더 빠르게 성장해요.</li>
+                <li><span class="ico" data-art="moon"></span>게임을 꺼도 일부 수익이 쌓이고, 진행은 자동 저장돼요.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -109,6 +120,8 @@
     </section>
   </div>
 
+  <canvas id="fxCanvas"></canvas>
+  <div id="banner"></div>
   <div id="toasts"></div>
   <div id="modal" class="modal hidden">
     <div class="modalBox">
@@ -119,6 +132,7 @@
   </div>
 
   <script src="js/core.js"></script>
+  <script src="js/art.js"></script>
   <script src="js/ui.js"></script>
 </body>
 </html>
