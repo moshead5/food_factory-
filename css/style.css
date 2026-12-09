@@ -318,3 +318,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .brand .title { display: none; }
   .buy { min-width: 74px; font-size: 12px; }
 }
+
+/* AI 생성 이미지 */
+img.art-img { object-fit: contain; display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; pointer-events: none; }

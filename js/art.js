@@ -294,26 +294,43 @@
     return person({ hair: 'slick', hairColor: '#e8c76a', hat: 'crown', suit: '#7a1f2b', shirt: '#fff', neck: 'bow', eyes: 'shades', mouth: 'smirk', acc: 'star', skin: pick(SKINS) });
   }
 
+  // ───────────── AI 생성 이미지 (Gemini) — 없거나 로드 실패 시 위 SVG로 대체 ─────────────
+  const IMG = {};
+  Object.keys(STAFF_ART).forEach((k) => (IMG['staff:' + k] = 'img/staff/' + k + '.webp'));
+  RECIPE_ART.forEach((_, i) => (IMG['recipe:' + i] = 'img/menu/' + i + '.webp'));
+  function imgPath(key) {
+    if (IMG[key]) return IMG[key];
+    if (key.startsWith('food:')) { const i = RECIPE_ART.indexOf(key.slice(5)); if (i >= 0) return IMG['recipe:' + i]; }
+    return null;
+  }
+  function fallback(el) { const k = el.dataset.k; IMG[k] = null; delete cache[k]; el.outerHTML = svg(k); }
+
   // ───────────── 조회 ─────────────
   const cache = {};
   function get(key) {
     if (cache[key]) return cache[key];
+    const p = imgPath(key);
+    if (p) return (cache[key] = `<img class="art art-img" src="${p}" data-k="${key}" alt="" draggable="false" onerror="ART.fallback(this)">`);
+    return (cache[key] = svg(key));
+  }
+  function svg(key) {
     let s = '';
     const [k, v] = key.split(':');
     if (k === 'staff') s = STAFF_ART[v]();
     else if (k === 'food') s = FOOD[v];
     else if (k === 'recipe') s = FOOD[RECIPE_ART[+v]];
     else s = ICON[key] || ICON.star;
-    return (cache[key] = s);
+    return s;
   }
   // 캔버스용 이미지
   const imgCache = {};
   function image(key) {
     if (imgCache[key]) return imgCache[key];
     const img = new Image();
-    const svg = get(key).replace('<svg ', '<svg width="100" height="100" ');
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    const svgSrc = () => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(key).replace('<svg ', '<svg width="100" height="100" '));
+    const p = imgPath(key);
+    if (p) { img.onerror = () => { img.onerror = null; img.src = svgSrc(); }; img.src = p; } else img.src = svgSrc();
     return (imgCache[key] = img);
   }
-  root.ART = { get, image, randomCustomer, vipCustomer, star, RECIPE_ART };
+  root.ART = { get, image, fallback, randomCustomer, vipCustomer, star, RECIPE_ART };
 })(this);
