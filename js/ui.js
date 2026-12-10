@@ -240,6 +240,8 @@
   }
 
   // ───────────── 손님 ─────────────
+  // 가게 단계별 도트 배경 (Gemini) — 12단계를 8장으로 나눠 씀
+  const SCENE_BG = ['tent', 'bunsik', 'bunsik', 'family', 'family', 'fine', 'fine', 'michelin', 'michelin', 'city', 'space', 'dimension'];
   let custTimer = 0;
   function spawnCustomer() {
     const box = $('customers');
@@ -618,7 +620,9 @@
       }
       lastTier = ti;
       const t = FF.TIERS[ti];
-      $('sceneBg').style.background = `linear-gradient(180deg, ${t.bg[0]}, ${t.bg[1]})`;
+      const bgImg = SCENE_BG[Math.min(ti, SCENE_BG.length - 1)];
+      $('sceneBg').style.background = `url('img/bg/${bgImg}.png') center bottom / cover no-repeat, linear-gradient(180deg, ${t.bg[0]}, ${t.bg[1]})`;
+      $('scene').classList.add('hasBg');
       $('sceneBg').style.setProperty('--floor', t.floor);
       $('tierName').textContent = t.name;
       $('scene').dataset.tier = ti;

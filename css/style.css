@@ -453,3 +453,10 @@ body { -webkit-font-smoothing: none; font-smooth: never; }
   #panel { margin: 0; box-shadow: -3px 0 0 0 var(--ink), -6px 0 0 0 #d9b98c, -9px 0 0 0 var(--ink); }
   #tabs { box-shadow: 0 3px 0 #120b14; }
 }
+/* 접시: 40px 도트를 정수 배율(3x/5x/2x)로만 확대해 픽셀이 고르게 보이도록 */
+#dish .plate { inset: auto; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; background-size: 100% 100%; }
+@media (min-width: 900px) { #dish .plate { width: 200px; height: 200px; margin: -100px 0 0 -100px; } }
+@media (max-height: 700px) and (max-width: 899px) { #dish .plate { width: 80px; height: 80px; margin: -40px 0 0 -40px; } }
+/* 단계별 도트 배경이 있으면 CSS 바닥·무늬·소품은 끔 */
+#sceneBg { image-rendering: pixelated; }
+#scene.hasBg #sceneBg::before, #scene.hasBg #sceneBg::after, #scene.hasBg .deco { display: none; }
