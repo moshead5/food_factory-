@@ -298,6 +298,9 @@
   const IMG = {};
   Object.keys(STAFF_ART).forEach((k) => (IMG['staff:' + k] = 'img/staff/' + k + '.png'));
   RECIPE_ART.forEach((_, i) => (IMG['recipe:' + i] = 'img/menu/' + i + '.png'));
+  // 도트 아이콘이 준비된 것만 등록 (나머지는 SVG)
+  const ICON_PNG = 'apron bolt box card chair clock coin door galaxy gear gem glass goldhand hand handshake hole infinity knife megaphone moneybag moon pan parasol people phone plane satellite scroll sign sofa star store ticket trophy tv wrench'.split(' ');
+  ICON_PNG.forEach((k) => (IMG[k] = 'img/icon/' + k + '.png'));
   function imgPath(key) {
     if (IMG[key]) return IMG[key];
     if (key.startsWith('food:')) { const i = RECIPE_ART.indexOf(key.slice(5)); if (i >= 0) return IMG['recipe:' + i]; }
