@@ -242,7 +242,7 @@
   // ───────────── 도트 캐릭터 정수 배율 ─────────────
   // 도트 그림을 1.2배·1.6배처럼 어중간하게 늘리면 픽셀 크기가 들쭉날쭉해져 깨져 보임.
   // 기기 픽셀 기준으로 1·2·3배처럼 정수 배율로만 그려서 모든 점이 같은 크기가 되게 함.
-  const PX_REF = 48; // 가게 화면 캐릭터는 원본 48px을 기준으로 같은 배율을 씀
+  const PX_REF = 56; // 가게 화면 캐릭터는 원본 56px을 기준으로 같은 배율을 씀
   const PX_SEL = '.cust img.art-img, #crew img.art-img, #staffList .ic img.art-img';
   function pixelFit(img) {
     const box = img.parentElement;
