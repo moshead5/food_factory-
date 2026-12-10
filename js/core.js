@@ -4,21 +4,21 @@
 
   // ───────────── 직원 (자동 생산) ─────────────
   const STAFF = [
-    { id: 'dish',    name: '설거지 알바',     icon: 'staff:dish', base: 15,     cps: 0.1,    desc: '접시가 반짝반짝. 느리지만 꾸준해요.' },
-    { id: 'server',  name: '서빙 알바',       icon: 'staff:server', base: 100,    cps: 1,      desc: '손님 응대는 맡겨 주세요!' },
-    { id: 'cook',    name: '견습 요리사',     icon: 'staff:cook', base: 1100,   cps: 8,      desc: '칼질 연습 3년 차.' },
-    { id: 'head',    name: '주방장',          icon: 'staff:head', base: 12000,  cps: 47,     desc: '주방의 지휘관. 불 조절의 달인.' },
-    { id: 'pastry',  name: '파티시에',        icon: 'staff:pastry', base: 130000, cps: 260,    desc: '디저트 매출이 폭발합니다.' },
-    { id: 'somm',    name: '소믈리에',        icon: 'staff:somm', base: 1.4e6,  cps: 1400,   desc: '객단가를 올리는 마법사.' },
-    { id: 'rider',   name: '배달 라이더',     icon: 'staff:rider', base: 2e7,    cps: 7800,   desc: '동네 구석구석 30분 안에!' },
-    { id: 'manager', name: '점장',            icon: 'staff:manager', base: 3.3e8,  cps: 44000,  desc: '모든 운영을 최적화합니다.' },
-    { id: 'robot',   name: '요리 로봇',       icon: 'staff:robot', base: 5.1e9,  cps: 260000, desc: '24시간 쉬지 않는 주방 로봇.' },
-    { id: 'star',    name: '스타 셰프',       icon: 'staff:star', base: 7.5e10, cps: 1.6e6,  desc: '방송 출연 한 번이면 웨이팅 3시간.' },
-    { id: 'lab',     name: '미식 연구소',     icon: 'staff:lab', base: 1e12,   cps: 1e7,    desc: '분자 요리로 새로운 맛을 창조.' },
-    { id: 'factory', name: '푸드 팩토리',     icon: 'staff:factory', base: 1.4e13, cps: 6.5e7,  desc: '하루 백만 인분을 찍어냅니다.' },
-    { id: 'space',   name: '우주 주방',       icon: 'staff:space', base: 1.7e14, cps: 4.3e8,  desc: '무중력 볶음밥, 은하계 히트 메뉴.' },
-    { id: 'time',    name: '시간여행 셰프',   icon: 'staff:time', base: 2.1e15, cps: 2.9e9,  desc: '어제 팔 음식을 내일 만들어 옵니다.' },
-    { id: 'dim',     name: '차원 미식관',     icon: 'staff:dim', base: 2.6e16, cps: 2.1e10, desc: '평행우주의 손님까지 받습니다.' },
+    { id: 'dish',    name: '설거지 알바',     icon: 'staff:dish', base: 20,     cps: 0.1,    desc: '접시가 반짝반짝. 느리지만 꾸준해요.' },
+    { id: 'server',  name: '서빙 알바',       icon: 'staff:server', base: 150,    cps: 1,      desc: '손님 응대는 맡겨 주세요!' },
+    { id: 'cook',    name: '견습 요리사',     icon: 'staff:cook', base: 1650,   cps: 8,      desc: '칼질 연습 3년 차.' },
+    { id: 'head',    name: '주방장',          icon: 'staff:head', base: 18000,  cps: 47,     desc: '주방의 지휘관. 불 조절의 달인.' },
+    { id: 'pastry',  name: '파티시에',        icon: 'staff:pastry', base: 195000, cps: 260,    desc: '디저트 매출이 폭발합니다.' },
+    { id: 'somm',    name: '소믈리에',        icon: 'staff:somm', base: 2.1e6,  cps: 1400,   desc: '객단가를 올리는 마법사.' },
+    { id: 'rider',   name: '배달 라이더',     icon: 'staff:rider', base: 3e7,    cps: 7800,   desc: '동네 구석구석 30분 안에!' },
+    { id: 'manager', name: '점장',            icon: 'staff:manager', base: 5e8,  cps: 44000,  desc: '모든 운영을 최적화합니다.' },
+    { id: 'robot',   name: '요리 로봇',       icon: 'staff:robot', base: 7.6e9,  cps: 260000, desc: '24시간 쉬지 않는 주방 로봇.' },
+    { id: 'star',    name: '스타 셰프',       icon: 'staff:star', base: 1.1e11, cps: 1.6e6,  desc: '방송 출연 한 번이면 웨이팅 3시간.' },
+    { id: 'lab',     name: '미식 연구소',     icon: 'staff:lab', base: 1.5e12,   cps: 1e7,    desc: '분자 요리로 새로운 맛을 창조.' },
+    { id: 'factory', name: '푸드 팩토리',     icon: 'staff:factory', base: 2.1e13, cps: 6.5e7,  desc: '하루 백만 인분을 찍어냅니다.' },
+    { id: 'space',   name: '우주 주방',       icon: 'staff:space', base: 2.6e14, cps: 4.3e8,  desc: '무중력 볶음밥, 은하계 히트 메뉴.' },
+    { id: 'time',    name: '시간여행 셰프',   icon: 'staff:time', base: 3.2e15, cps: 2.9e9,  desc: '어제 팔 음식을 내일 만들어 옵니다.' },
+    { id: 'dim',     name: '차원 미식관',     icon: 'staff:dim', base: 3.9e16, cps: 2.1e10, desc: '평행우주의 손님까지 받습니다.' },
   ];
   const STAFF_GROWTH = 1.15;
 
@@ -79,41 +79,41 @@
   const RECIPE_MULT = 1.3;
   const RECIPES = [
     { name: '계란 프라이', icon: 'recipe:0', cost: 0 },
-    { name: '주먹밥', icon: 'recipe:1', cost: 300 },
-    { name: '라면', icon: 'recipe:2', cost: 6000 },
-    { name: '핫도그', icon: 'recipe:3', cost: 1.2e5 },
-    { name: '떡꼬치', icon: 'recipe:4', cost: 3e6 },
-    { name: '수제 버거', icon: 'recipe:5', cost: 7e7 },
-    { name: '화덕 피자', icon: 'recipe:6', cost: 1.5e9 },
-    { name: '타코', icon: 'recipe:7', cost: 3e10 },
-    { name: '인도 커리', icon: 'recipe:8', cost: 7e11 },
-    { name: '모둠 초밥', icon: 'recipe:9', cost: 1.5e13 },
-    { name: '티본 스테이크', icon: 'recipe:10', cost: 3e14 },
-    { name: '랍스터 그릴', icon: 'recipe:11', cost: 7e15 },
-    { name: '딤섬 코스', icon: 'recipe:12', cost: 1.5e17 },
-    { name: '해산물 파에야', icon: 'recipe:13', cost: 3e18 },
-    { name: '치즈 퐁듀', icon: 'recipe:14', cost: 7e19 },
-    { name: '웨딩 케이크', icon: 'recipe:15', cost: 1.5e21 },
-    { name: '황금 월병', icon: 'recipe:16', cost: 3e22 },
-    { name: '은하수 파르페', icon: 'recipe:17', cost: 7e23 },
-    { name: '우주 도시락', icon: 'recipe:18', cost: 1.5e25 },
-    { name: '전설의 만찬', icon: 'recipe:19', cost: 3e26 },
+    { name: '주먹밥', icon: 'recipe:1', cost: 600 },
+    { name: '라면', icon: 'recipe:2', cost: 12000 },
+    { name: '핫도그', icon: 'recipe:3', cost: 240000 },
+    { name: '떡꼬치', icon: 'recipe:4', cost: 6e6 },
+    { name: '수제 버거', icon: 'recipe:5', cost: 1.4e8 },
+    { name: '화덕 피자', icon: 'recipe:6', cost: 3e9 },
+    { name: '타코', icon: 'recipe:7', cost: 6e10 },
+    { name: '인도 커리', icon: 'recipe:8', cost: 1.4e12 },
+    { name: '모둠 초밥', icon: 'recipe:9', cost: 3e13 },
+    { name: '티본 스테이크', icon: 'recipe:10', cost: 6e14 },
+    { name: '랍스터 그릴', icon: 'recipe:11', cost: 1.4e16 },
+    { name: '딤섬 코스', icon: 'recipe:12', cost: 3e17 },
+    { name: '해산물 파에야', icon: 'recipe:13', cost: 6e18 },
+    { name: '치즈 퐁듀', icon: 'recipe:14', cost: 1.4e20 },
+    { name: '웨딩 케이크', icon: 'recipe:15', cost: 3e21 },
+    { name: '황금 월병', icon: 'recipe:16', cost: 6e22 },
+    { name: '은하수 파르페', icon: 'recipe:17', cost: 1.4e24 },
+    { name: '우주 도시락', icon: 'recipe:18', cost: 3e25 },
+    { name: '전설의 만찬', icon: 'recipe:19', cost: 6e26 },
   ];
 
   // ───────────── 가게 등급 (누적 수익) ─────────────
   const TIERS = [
     { name: '포장마차',         req: 0,    bg: ['#3a2340', '#7a3b3b'], floor: '#5a3a2a' },
-    { name: '분식집',           req: 1e3,  bg: ['#ff9a5a', '#ffd27a'], floor: '#b5835a' },
-    { name: '동네 식당',        req: 1e5,  bg: ['#ffb36b', '#ffe3a3'], floor: '#9c6b43' },
-    { name: '소문난 맛집',      req: 1e7,  bg: ['#ff7e7e', '#ffd0a0'], floor: '#8a5a3a' },
-    { name: '패밀리 레스토랑',  req: 1e9,  bg: ['#7ec8ff', '#d4f0ff'], floor: '#c9a27a' },
-    { name: '고급 레스토랑',    req: 1e11, bg: ['#3d2c5e', '#8e6bbf'], floor: '#4b3a2a' },
-    { name: '호텔 다이닝',      req: 1e13, bg: ['#1f3b4d', '#c9a45c'], floor: '#2e2a24' },
-    { name: '미슐랭 1스타',     req: 1e15, bg: ['#5b0e1a', '#d4a24c'], floor: '#2a1a12' },
-    { name: '미슐랭 3스타',     req: 1e17, bg: ['#141414', '#d4af37'], floor: '#1c1c1c' },
-    { name: '글로벌 체인',      req: 1e19, bg: ['#0b486b', '#3b8686'], floor: '#18343c' },
-    { name: '우주 정거장 식당', req: 1e22, bg: ['#020024', '#2d1b69'], floor: '#1b1440' },
-    { name: '차원 미식관',      req: 1e25, bg: ['#12002e', '#b0008e'], floor: '#2a0040' },
+    { name: '분식집',           req: 1e4,  bg: ['#ff9a5a', '#ffd27a'], floor: '#b5835a' },
+    { name: '동네 식당',        req: 1e6,  bg: ['#ffb36b', '#ffe3a3'], floor: '#9c6b43' },
+    { name: '소문난 맛집',      req: 1e8,  bg: ['#ff7e7e', '#ffd0a0'], floor: '#8a5a3a' },
+    { name: '패밀리 레스토랑',  req: 1e10, bg: ['#7ec8ff', '#d4f0ff'], floor: '#c9a27a' },
+    { name: '고급 레스토랑',    req: 1e12, bg: ['#3d2c5e', '#8e6bbf'], floor: '#4b3a2a' },
+    { name: '호텔 다이닝',      req: 1e14, bg: ['#1f3b4d', '#c9a45c'], floor: '#2e2a24' },
+    { name: '미슐랭 1스타',     req: 1e16, bg: ['#5b0e1a', '#d4a24c'], floor: '#2a1a12' },
+    { name: '미슐랭 3스타',     req: 1e18, bg: ['#141414', '#d4af37'], floor: '#1c1c1c' },
+    { name: '글로벌 체인',      req: 1e20, bg: ['#0b486b', '#3b8686'], floor: '#18343c' },
+    { name: '우주 정거장 식당', req: 1e23, bg: ['#020024', '#2d1b69'], floor: '#1b1440' },
+    { name: '차원 미식관',      req: 1e26, bg: ['#12002e', '#b0008e'], floor: '#2a0040' },
   ];
   const TIER_BONUS = 0.05;
 
@@ -207,7 +207,7 @@
     return { text: def.text(q.target), prog, target: q.target, done: prog >= q.target, chest: q.chest, reward: questReward(st) };
   }
   function questReward(st) {
-    return Math.max(50, baseCps(st) * 60 + clickValue(st) * 80) * (1 + 0.05 * Math.min(st.qDone, 40));
+    return Math.max(20, baseCps(st) * 30 + clickValue(st) * 40) * (1 + 0.05 * Math.min(st.qDone, 40));
   }
   function claimQuest(st) {
     const info = questInfo(st);
@@ -223,7 +223,7 @@
   }
 
   // ───────────── 손님 팁 & 피버 ─────────────
-  function tipValue(st) { return baseCps(st) * 4 + clickValue(st) * 6 + 5; }
+  function tipValue(st) { return baseCps(st) * 2 + clickValue(st) * 3 + 1; }
   function giveTip(st) { const v = tipValue(st); earn(st, v); st.tips++; return v; }
   const FEVER_DUR = 10;
   function startFever(st) {

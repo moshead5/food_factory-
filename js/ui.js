@@ -239,6 +239,49 @@
     }
   }
 
+  // ───────────── 도트 캐릭터 정수 배율 ─────────────
+  // 도트 그림을 1.2배·1.6배처럼 어중간하게 늘리면 픽셀 크기가 들쭉날쭉해져 깨져 보임.
+  // 기기 픽셀 기준으로 1·2·3배처럼 정수 배율로만 그려서 모든 점이 같은 크기가 되게 함.
+  const PX_REF = 48; // 가게 화면 캐릭터는 원본 48px을 기준으로 같은 배율을 씀
+  const PX_SEL = '.cust img.art-img, #crew img.art-img, #staffList .ic img.art-img';
+  function pixelFit(img) {
+    const box = img.parentElement;
+    if (!img.naturalWidth || !box) return;
+    const bh = box.clientHeight;
+    if (!bh) return;
+    const d = window.devicePixelRatio || 1;
+    const k = img.closest('#staffList')
+      ? Math.max(1, Math.floor(bh * d / Math.max(img.naturalWidth, img.naturalHeight) + 0.3))
+      : Math.max(1, Math.round(bh * d / PX_REF));
+    img.style.width = img.naturalWidth * k / d + 'px';
+    img.style.height = img.naturalHeight * k / d + 'px';
+  }
+  function pixelFitAll() { document.querySelectorAll(PX_SEL).forEach(pixelFit); }
+  document.addEventListener('load', (e) => { const t = e.target; if (t.matches && t.matches(PX_SEL)) pixelFit(t); }, true);
+  window.addEventListener('resize', pixelFitAll);
+
+  // ───────────── 가게 화면의 직원 ─────────────
+  // 고용한 직원 중 상위 직급부터 카운터 뒤에 세움 (모바일 4명, 데스크톱 6명)
+  let crewKey = '';
+  function renderCrew() {
+    const max = window.innerWidth >= 900 ? 6 : 4;
+    const ids = [];
+    for (let i = FF.STAFF.length - 1; i >= 0 && ids.length < max; i--) if (st.staff[i] > 0) ids.push(i);
+    const key = ids.join(',') + '|' + max;
+    if (key === crewKey) return;
+    const prev = new Set(crewKey.split('|')[0].split(',').filter(Boolean).map(Number));
+    crewKey = key;
+    const L = $('crew').querySelector('.l'), R = $('crew').querySelector('.r');
+    L.innerHTML = ''; R.innerHTML = '';
+    ids.forEach((i, n) => {
+      const s = FF.STAFF[i];
+      const w = el('div', 'cw' + (crewKey && !prev.has(i) && prev.size ? ' new' : ''), ART.get(s.icon));
+      w.title = s.name + ' ' + st.staff[i] + '명';
+      w.style.animationDelay = (n * 0.37) % 1.5 + 's';
+      (n % 2 ? R : L)[n % 2 ? 'appendChild' : 'prepend'](w);
+    });
+  }
+
   // ───────────── 손님 ─────────────
   // 가게 단계별 도트 배경 (Gemini) — 12단계를 8장으로 나눠 씀
   const SCENE_BG = ['tent', 'bunsik', 'bunsik', 'family', 'family', 'fine', 'fine', 'michelin', 'michelin', 'city', 'space', 'dimension'];
@@ -627,6 +670,7 @@
       $('tierName').textContent = t.name;
       $('scene').dataset.tier = ti;
     }
+    renderCrew();
     const nt = FF.TIERS[ti + 1];
     $('tierNext').textContent = nt ? '다음: ' + nt.name + ' (' + won(nt.req) + ')' : '최고 등급!';
     const dk = 'recipe:' + (st.recipes - 1);

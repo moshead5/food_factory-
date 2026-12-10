@@ -460,3 +460,21 @@ body { -webkit-font-smoothing: none; font-smooth: never; }
 /* 단계별 도트 배경이 있으면 CSS 바닥·무늬·소품은 끔 */
 #sceneBg { image-rendering: pixelated; }
 #scene.hasBg #sceneBg::before, #scene.hasBg #sceneBg::after, #scene.hasBg .deco { display: none; }
+
+/* ── 도트 캐릭터: 정수 배율(js pixelFit)로 그리므로 칸은 위치만 잡음 ── */
+.cust { display: flex; align-items: flex-end; justify-content: center; }
+.cust img.art-img, #crew img.art-img, #staffList .ic img.art-img { flex: none; width: auto; height: auto; max-width: none; image-rendering: pixelated; }
+#staffList .ic .art-slot { display: flex; align-items: center; justify-content: center; }
+@media (min-width: 900px) { .cust { width: 96px; height: 96px; } #customers { height: 100px; } }
+
+/* 카운터 뒤에 선 직원들 */
+#crew { position: absolute; left: 50%; bottom: 36px; width: min(78%, 520px); transform: translateX(-50%); height: 48px;
+  display: flex; justify-content: space-between; pointer-events: none; }
+#crew .l, #crew .r { display: flex; align-items: flex-end; }
+#crew .r .art-img { transform: scaleX(-1); }
+#crew .cw { height: 48px; width: 40px; display: flex; align-items: flex-end; justify-content: center; animation: crewIdle 1.5s ease-in-out infinite; }
+#crew .cw.new { animation: crewIn .5s cubic-bezier(.2,1.6,.4,1), crewIdle 1.5s ease-in-out .5s infinite; }
+@keyframes crewIdle { 50% { transform: translateY(-2px); } }
+@keyframes crewIn { from { transform: translateY(30px); opacity: 0; } }
+@media (min-width: 900px) { #crew { bottom: 34px; height: 96px; } #crew .cw { height: 96px; width: 78px; } }
+@media (max-height: 700px) and (max-width: 899px) { #crew { bottom: 30px; } }
