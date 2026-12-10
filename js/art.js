@@ -277,7 +277,7 @@
   ];
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const SPECIAL = { alien, robot, ghost, dragon, cat };
-  function randomCustomer(tier) {
+  function customerSvg(tier) {
     const c = CUST_STYLE[Math.min(tier, CUST_STYLE.length - 1)];
     if (c.specials && Math.random() < 0.45) return SPECIAL[pick(c.specials)]();
     const hairStyle = pick(['short', 'long', 'bun', 'spiky', 'curly', 'pony', 'slick']);
@@ -290,8 +290,29 @@
     if (c.suit && Math.random() < 0.6) { o.suit = pick(['#2c3e50', '#222', '#5b3a8a', '#7a1f2b']); o.neck = pick(['bow', 'tie']); }
     return person(o);
   }
-  function vipCustomer() {
+  function vipSvg() {
     return person({ hair: 'slick', hairColor: '#e8c76a', hat: 'crown', suit: '#7a1f2b', shirt: '#fff', neck: 'bow', eyes: 'shades', mouth: 'smirk', acc: 'star', skin: pick(SKINS) });
+  }
+
+  // 손님 도트 그림 (Gemini) — 단계별로 등장 손님 구성이 달라짐. 로드 실패 시 SVG 손님으로 대체
+  const CASUAL = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5'];
+  const RICH = ['r0', 'r1', 'r2', 'r5'];
+  const ROYAL = ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'];
+  function custPool(tier) {
+    if (tier <= 4) return tier >= 3 ? CASUAL.concat(['r2']) : CASUAL;
+    if (tier <= 6) return CASUAL.slice(2).concat(RICH);
+    if (tier <= 8) return ROYAL;
+    return ROYAL;
+  }
+  const custImg = (name, onerr) => `<img class="art art-img" src="img/cust/${name}.png" alt="" draggable="false" onerror="${onerr}">`;
+  function randomCustomer(tier) {
+    const c = CUST_STYLE[Math.min(tier, CUST_STYLE.length - 1)];
+    const t = Math.max(0, Math.min(tier | 0, CUST_STYLE.length - 1));
+    const name = c.specials && Math.random() < 0.45 ? pick(c.specials) : pick(custPool(tier));
+    return custImg(name, `this.outerHTML=ART.customerSvg(${t})`);
+  }
+  function vipCustomer() {
+    return custImg('vip', 'this.outerHTML=ART.vipSvg()');
   }
 
   // ───────────── AI 생성 이미지 (Gemini) — 없거나 로드 실패 시 위 SVG로 대체 ─────────────
@@ -336,5 +357,5 @@
     if (p) { img.onerror = () => { img.onerror = null; img.src = svgSrc(); }; img.src = p; } else img.src = svgSrc();
     return (imgCache[key] = img);
   }
-  root.ART = { get, image, fallback, svgOf: svg, randomCustomer, vipCustomer, star, RECIPE_ART };
+  root.ART = { get, image, fallback, svgOf: svg, randomCustomer, vipCustomer, customerSvg, vipSvg, star, RECIPE_ART };
 })(this);
