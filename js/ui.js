@@ -117,6 +117,7 @@
     const dt = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now;
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     cx.clearRect(0, 0, innerWidth, innerHeight);
+    cx.imageSmoothingEnabled = false;
     let bump = false;
     parts = parts.filter((p) => {
       p.life += dt;

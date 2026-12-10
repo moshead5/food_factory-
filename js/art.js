@@ -296,8 +296,8 @@
 
   // ───────────── AI 생성 이미지 (Gemini) — 없거나 로드 실패 시 위 SVG로 대체 ─────────────
   const IMG = {};
-  Object.keys(STAFF_ART).forEach((k) => (IMG['staff:' + k] = 'img/staff/' + k + '.webp'));
-  RECIPE_ART.forEach((_, i) => (IMG['recipe:' + i] = 'img/menu/' + i + '.webp'));
+  Object.keys(STAFF_ART).forEach((k) => (IMG['staff:' + k] = 'img/staff/' + k + '.png'));
+  RECIPE_ART.forEach((_, i) => (IMG['recipe:' + i] = 'img/menu/' + i + '.png'));
   function imgPath(key) {
     if (IMG[key]) return IMG[key];
     if (key.startsWith('food:')) { const i = RECIPE_ART.indexOf(key.slice(5)); if (i >= 0) return IMG['recipe:' + i]; }
@@ -332,5 +332,5 @@
     if (p) { img.onerror = () => { img.onerror = null; img.src = svgSrc(); }; img.src = p; } else img.src = svgSrc();
     return (imgCache[key] = img);
   }
-  root.ART = { get, image, fallback, randomCustomer, vipCustomer, star, RECIPE_ART };
+  root.ART = { get, image, fallback, svgOf: svg, randomCustomer, vipCustomer, star, RECIPE_ART };
 })(this);
